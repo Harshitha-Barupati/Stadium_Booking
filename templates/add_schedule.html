@@ -1,0 +1,131 @@
+{% if session['role'] == 'admin' %}
+	{% include 'ahead.html'%}
+{% endif %}
+{% if session['role'] == 'game_host' %}
+	{% include 'host_head.html'%}
+{% endif %}
+{% if session['role'] == 'customer' %}
+	{% include "customer_head.html" %}
+{% endif %}
+{% include 'links.html' %}
+
+<div class="row mt-100">
+    <div class="w-30"></div>
+    <div class="w-40">
+        <div class="login-card">
+            <h3 class="middle">Add Schedule for Stadium: {{ stadium.stadium_name }}</h3>
+            <form action="/add_schedules">
+                <input type="hidden" name="stadium_id" value="{{stadium_id}}">
+             <div class="form-group">
+                        <label> Date</label>
+                        <input type="date" name="from_date" value="{{from_date}}" class="form-control" required onchange="this.form.submit()">
+                    </div>
+            </form>
+            <form action="/add_schedule_action" method="POST" class="mt-25">
+                <input type="hidden" name="from_date" value="{{from_date}}">
+                <input type="hidden" name="stadium_id" value="{{ stadium_id }}">
+                <input type="hidden" name="game_host_id" value="{{ game_host_id }}">
+                 <div class="form-group">
+                            <label>Home Team</label>
+                            <select name="home_team_id" class="form-control" required >
+                                <option value="">Select Team</option>
+                                {% for team in teams %}
+                                <option style="color:black;" value="{{ team._id }}">{{ team.team_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                <div class="form-group">
+                            <label>Away Team</label>
+                            <select name="away_team_id" class="form-control" required >
+                                <option value="">Select Team</option>
+                                {% for team in teams %}
+                                <option style="color:black;" value="{{ team._id }}">{{ team.team_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                <div class="row">
+
+                    <div class="w-45 p-10">
+
+
+                        <div class="form-group">
+                            <label>Game Name</label>
+                            <input type="text" name="game_name" class="form-control" required>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label>From Time</label>
+                            <input type="time" name="from_time" class="form-control" required>
+                        </div>
+                         <div class="form-group">
+                            <label>To Time</label>
+                            <input type="time" name="to_time" class="form-control" required>
+                        </div>
+
+                          <div class="form-group">
+                            <label>Orchestra Price</label>
+                            <input type="number" name="orchestra_price" class="form-control" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Balcony Price</label>
+                            <input type="number" name="balcony_price" class="form-control" min="0" required>
+                        </div>
+
+                    </div>
+                    <div class="w-45 p-10 mt-10">
+
+
+                        <div class="form-group">
+                            <label>Mezzanine Price</label>
+                            <input type="number" name="mezzanine_price" class="form-control" min="0" required>
+                        </div>
+
+                        <!-- Seats and capacity (readonly, from stadium) -->
+                        <div class="form-group">
+                            <label>Total Capacity</label>
+                            <input type="number" name="capacity" value="{{ stadium.capacity }}" class="form-control" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Orchestra Seats Available</label>
+                            <input type="number" name="orchestra_seats_available" value="{{ stadium.orchestra }}" class="form-control" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Balcony Seats Available</label>
+                            <input type="number" name="balcony_seats_available" value="{{ stadium.balcony }}" class="form-control" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mezzanine Seats Available</label>
+                            <input type="number" name="mezzanine_seats_available" value="{{ stadium.mezzanine }}" class="form-control" readonly>
+                        </div>
+                   {% if session['role']=='admin'%}
+
+                        <div class="form-group">
+                            <label>Game Hosts</label>
+                            <select name="game_host_id" class="form-control" required >
+                                <option value="" style="color:black">Select Host</option>
+                                {% for game_host in game_hosts %}
+
+
+                                <option style="color:black;" value="{{game_host['first_name']}}">{{game_host['first_name'] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        {% endif%}
+
+
+                    </div>
+                </div>
+
+
+
+                <input type="submit" value="Add Schedule" class="btn bg-white text-black h6">
+            </form>
+        </div>
+    </div>
+    <div class="w-30"></div>
+</div>

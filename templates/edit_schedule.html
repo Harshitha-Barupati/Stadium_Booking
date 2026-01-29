@@ -1,0 +1,41 @@
+{% if session['role'] == 'admin' %}
+	{% include 'ahead.html'%}
+{% endif %}
+{% if session['role'] == 'game_host' %}
+	{% include 'host_head.html'%}
+{% endif %}
+{% if session['role'] == 'customer' %}
+	{% include "customer_head.html" %}
+{% endif %}
+<form action="edit_schedules_action" method="post">
+  <input type="hidden" name="schedule_id" value="{{schedule_id}}">
+  <div class="row">
+    <body class="view-bgr"></body>
+     <div class="col-4"></div>
+     <div class="col-4 p-20 mt-50">
+        <div class="title text-center">Edit Schedule Here</div>
+         <div class="card  text-white table-head p-20 mt-10">
+              <div class="p-5">
+               <label for="lower_seats_price" style="color:black">orchestra_price</label>
+                        <input type="number" style="color:black" class="form-control" value="{{schedule['orchestra_price']}}" name="orchestra_price" id="lower_seats_price" placeholder="Enter Lower Seats Price">
+              </div>
+              <div class="p-5">
+                <label for="upper_seats_price" style="color:black">balcony_price</label>
+                        <input type="number" style="color:black" class="form-control" value="{{schedule['balcony_price']}}" name="balcony_price" id="upper_seats_price" placeholder="Enter Upper Seats Price">
+              </div>
+             <div class="p-5">
+                <label for="middle_seats_price" style="color:black">Middle Seats Price</label>
+                        <input type="number" style="color:black" class="form-control" name="mezzanine_price" value="{{schedule['mezzanine_price']}}" id="middle_seats_price" placeholder="Enter Middle Seats Price" >
+              </div>
+              <div class="p-5">
+                <input type="submit" value="Edit" class="btn btn-primary">
+              </div>
+
+
+         </div>
+
+      </div>
+    <div class="col-4"></div>
+
+  </div>
+</form>

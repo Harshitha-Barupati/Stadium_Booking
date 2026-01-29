@@ -1,0 +1,58 @@
+{% include 'main_head.html' %}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        animation: stadiumSlideshow 10s forwards;
+        position: relative;
+        font-family: Arial, sans-serif;
+    }
+
+    @keyframes stadiumSlideshow {
+        10% {
+            background-image: url('https://png.pngtree.com/background/20230427/original/pngtree-baseball-ball-field-is-shown-at-night-in-a-baseball-stadium-picture-image_2496716.jpg');
+        }
+        10% {
+            background-image: url('https://i.pinimg.com/736x/f4/af/52/f4af520b9e228fae33185cbad2654983.jpg');
+        }
+        10% {
+            background-image: url('https://i.pinimg.com/736x/f4/af/52/f4af520b9e228fae33185cbad2654983.jpg');
+        }
+    }
+
+    .welcome-text {
+        position: absolute;
+        top: 30%;
+        width: 100%;
+        text-align: center;
+        color: black;
+        opacity: 0;
+        animation: fadeInText 2s ease-in-out 5s forwards;
+    }
+
+    .welcome-text h1 {
+        font-size: 48px;
+        margin: 0;
+    }
+
+    .welcome-text p {
+        font-size: 24px;
+        font-style: italic;
+        margin-top: 10px;
+    }
+
+    @keyframes fadeInText {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="welcome-text">
+    <h1>Welcome to My Website – Book Your Stadium Ticket Now!</h1>
+    <p>"Experience the thrill, live the moment."</p>
+</div>

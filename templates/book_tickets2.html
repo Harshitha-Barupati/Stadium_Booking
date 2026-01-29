@@ -1,0 +1,177 @@
+{% include 'customer_head.html'%}
+<style>
+  /* Container card styling */
+.card1.moon {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Labels and Inputs */
+label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="month"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="month"]:focus,
+select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* Form rows */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.col-4 {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+}
+
+.col-8 {
+    flex: 0 0 66.66%;
+    max-width: 66.66%;
+}
+
+.text-end {
+    text-align: right;
+}
+
+/* Button */
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #2980b9;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1c6ea4;
+}
+
+/* Spacing utilities */
+.p-5 { padding: 5px; }
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+
+.mt-5 { margin-top: 5px; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .col-4, .col-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+/* Flex container for seat & payment sections */
+.row.seat-payment-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Left side (seats section) */
+.left-section {
+    flex: 1 1 60%;
+    min-width: 300px;
+}
+
+/* Right side (payment card) */
+.right-section {
+    flex: 1 1 35%;
+    min-width: 280px;
+}
+
+</style>
+<form action="book_tickets3">
+  <input type="hidden" name="booking_id" value="{{booking['_id']}}">
+    <input type="hidden" name="price" value="{{price}}">
+<div class="row seat-payment-wrapper mt-20 p-20">
+    <div class="left-section">
+<!--        <div class="col-8 card" style="margin-top:80px">-->
+<!--            {% for selected_seat in selected_seats %}-->
+<!--                <input type="hidden" name="seat_number{{selected_seat}}" value="{{selected_seat}}" required>-->
+<!--                <div class="row mt-10 p-5">-->
+<!--                    <div class="col-4 p-10 text-end">-->
+<!--                        Seat {{selected_seat}}-->
+<!--                    </div>-->
+<!--                    <div class="col-4 p-5">-->
+<!--                        <input type="text" id="name{{selected_seat}}" name="name{{selected_seat}}"  class="form-control" placeholder="Customer Name" required style="color:black">-->
+<!--                    </div>-->
+<!--                    <div class="col-4 p-5">-->
+<!--                        {% if booking['persons_count']=="2" %}-->
+<!--                            <input type="text" name="name2{{selected_seat}}" class="form-control" placeholder="Enter 2nd person name" required>-->
+<!--                        {% endif%}-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            {% endfor %}-->
+<!--        </div>-->
+    </div>
+    <div class="right-section">
+      <div class="card1 moon" style="margin-top:80px">
+                <div class="mt-10 p-10"> Total Price :${{price}}</div>
+                <div  class="mt-5 p-10">
+                    <label for="card_type">Choose Card Type</label>
+                    <select name="card_type" class="form-control" id="card_type" style="color:black">
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                    </select>
+                </div>
+                <div class="mt-5 p-10" >
+                    <label for="card_number">Card Number</label>
+                    <input type="number" name="card_number" id="card_number" style="color:black" class="form-control" placeholder="Enter Card Number" required>
+                </div>
+                <div class="mt-5 p-10">
+                    <label for="holder_name">Holder Name</label>
+                    <input type="text" name="holder_name" id="holder_name" style="color:black" class="form-control" placeholder="Enter Holder Name" required>
+                </div>
+                <div class="mt-5 p-10">
+                    <label for="cvv">CVV</label>
+                    <input type="number" name="cvv" id="cvv" class="form-control" style="color:black" placeholder="Enter cvv" required>
+                </div>
+                <div class="mt-5 p-10">
+                    <label for="expire_date">Expire Date</label>
+                    <input type="month" name="expire_date" id="expire_date" style="color:black" class="form-control" placeholder="Enter Expire Date" required>
+                </div>
+                <div class="mt-5 p-10">
+                    <input type="submit" class="btn btn-primary" value="Pay and Book">
+                </div>
+            </div>
+    </div>
+</div>
+</form>
+
+

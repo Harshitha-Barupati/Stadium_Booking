@@ -1,0 +1,209 @@
+{% include 'customer_head.html'%}
+<style>
+   /* Card and Layout */
+.card1 {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.h4, .h3, .h5 {
+    font-weight: bold;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Row and Column System */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -5px;
+}
+
+.col-2, .col-3, .col-5, .col-6 {
+    padding: 5px;
+}
+
+.col-2 { flex: 0 0 16.66%; }
+.col-3 { flex: 0 0 25%; }
+.col-5 { flex: 0 0 41.66%; }
+.col-6 { flex: 0 0 50%; }
+
+/* Seat Styling */
+.seat-label {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    text-align: center;
+}
+
+.seat-checkbox {
+    display: none;
+}
+
+.seat2 {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-color: #4682B4;
+    border-radius: 6px;
+    padding:10px;
+    margin: 3px;
+    transition: 0.3s;
+}
+
+.seat-checkbox:checked + .seat-label .seat2 {
+    background-color: green;
+}
+
+.seat-booked,
+.seat2-booked {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-color: #e74c3c;
+    border-radius: 6px;
+    margin: 3px;
+    padding:10px;
+    cursor: not-allowed;
+}
+
+.seat-number {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+    color: #555;
+}
+
+/* Button */
+.btn {
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+/* Padding Utility */
+.p-5 { padding: 5px; }
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+.p-50 { padding: 50px; }
+
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+
+/* Responsive Seats Wrap */
+.row .p-10 {
+    flex: 0 0 auto;
+}
+
+</style>
+{%set stadium =get_stadium_by_stadium_id(schedule['stadium_id'])%}
+ {% set home_team = get_home_team_by_home_team_id(schedule['home_team_id']) %}
+        {% set away_team = get_away_team_by_away_team_id(schedule['away_team_id']) %}
+<div class=" card1  mt-20 p-10" style="margin-top:100px">
+    <div class="h4 text-center">{{schedule['from_date']}} </div>
+        <div class="row mt-30">
+            <div class="col-3 p-10">
+                 <div class="h4">{{schedule['game_title']}}</div>
+            </div>
+            <div class="col-3 p-10">
+                    <div class="h4">{{stadium['stadium_name']}}</div>
+                    <div class="">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                          <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/>
+                          <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                        </svg> {{stadium['stadium_location']}}
+                    </div>
+            </div>
+            <div class="col-3 h5">
+            <div class="h3">$ : {{price_per_seat}}</div>
+        </div>
+            <div class="col-6">
+                <div class="row">
+                    <div class="col-5 p-5">
+                        <div class="h4">{{home_team['team_name']}}</div>
+                        <div>{{home_team['no_of_players']}} players</div>
+                    </div>
+                    <div class="col-2 h3 text-center p-10">VS</div>
+                    <div class="col-5 text-right">
+                        <div class="h4">{{away_team['team_name']}}</div>
+                        <div>{{away_team['no_of_players']}} players</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+<form action="book_tickets2">
+    <input type="hidden" name="schedule_id" value="{{schedule_id}}">
+    <input type="hidden" name="seat_type" value="{{seat_type}}">
+    <input type="hidden" name="total_seats" value="{{total_seats}}">
+    <input type="hidden" name="price_per_seat" value="{{price_per_seat}}">
+    <input type="hidden" name="persons_count" value="{{persons_count}}">
+    <div class="row mt-10 p-50">
+
+        <div class="col-6 text-center h5">Choose Seats</div>
+        <div class="col-3">
+            {% if session['role'] == 'customer' %}
+            <div>
+                <input type="submit"  class="btn btn-primary" value="Book Seats">
+            </div>
+            {% else %}
+                <div>
+                    <a href="bookings?schedule_id={{schedule_id}}&seat_type={{seat_type}}" class="btn btn-primary">View Bookings</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row">
+        {% for i in range(1,total_seats+1) %}
+            {% set is_booked = is_seat_booked(i, schedule_id, seat_type) %}
+            {% if is_booked %}
+                <div class="p-10">
+                    <label  class="seat-label">
+                        {% if persons_count == 1 %}
+                            <span class="seat-booked"></span>
+                        {% else %}
+                           <span class="seat2-booked"></span>
+                        {% endif %}
+                        <span class="seat-number">{{i}}</span>
+                    </label>
+                </div>
+            {% else %}
+                <div class="p-10">
+                    <input type="checkbox" name="seat{{i}}" id="seat{{i}}" class="seat-checkbox">
+                    <label for="seat{{i}}" class="seat-label">
+                           <span class="seat2">{{i}}</span>
+                    </label>
+                </div>
+            {% endif %}
+
+        {% endfor %}
+    </div>
+</form>
+

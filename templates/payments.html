@@ -1,0 +1,101 @@
+{% include 'customer_head.html'%}
+<style>
+.container-fluid {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: white;
+    color: white;
+}
+
+thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 16px;
+}
+
+tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eaeaea;
+    font-size: 15px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: ;
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1;
+    transition: background 0.3s;
+}
+
+/* Responsive table on small screens */
+@media screen and (max-width: 600px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody td {
+        position: relative;
+        padding-left: 50%;
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        top: 12px;
+        font-weight: bold;
+        color: #555;
+    }
+}
+</style>
+
+<div class="container-fluid mt-10" style="margin-top:60px">
+    <table>
+        <thead>
+         <tr>
+             <th style="color:black">Amount</th>
+             <th style="color:black">Status</th>
+             <th style="color:black">Card Type</th>
+             <th style="color:black">Paid By</th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for payment in payments%}
+  <tr>
+
+    {% set customer = get_customer_by_booking_id(payment['booking_id']) %}
+      {% if payment['status']=='Payment Refunded'%}
+    <td data-label="Amount">Customer Refund : ${{ payment['refund_amount'] }}, For Host : ${{payment['host_amount']}}, For Admin :${{payment['admin_amount']}}</td>
+      {% else%}
+       <td data-label="Amount">${{ payment['amount'] }}</td>
+      {% endif%}
+    <td data-label="Status">{{ payment['status'] }}</td>
+    <td data-label="Card Type">{{ payment['card_type'] }}</td>
+    <td data-label="Paid By">{{ customer['first_name'] }}</td>
+
+  </tr>
+         {% endfor%}
+</tbody>
+
+    </table>
+</div>

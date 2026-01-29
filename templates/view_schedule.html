@@ -1,0 +1,151 @@
+{% if session['role'] == 'admin' %}
+	{% include 'ahead.html'%}
+{% endif %}
+{% if session['role'] == 'game_host' %}
+	{% include 'host_head.html'%}
+{% endif %}
+{% if session['role'] == 'customer' %}
+	{% include "customer_head.html" %}
+{% endif %}
+
+{% include 'links.html' %}
+
+<div class="container mt-100">
+    <h2 class="text-center mb-5">🏟 Upcoming Game Schedules</h2>
+
+    {% for game_schedule in game_schedules %}
+        {% set home_team = get_home_team_by_home_team_id(game_schedule['home_team_id']) %}
+        {% set away_team = get_away_team_by_away_team_id(game_schedule['away_team_id']) %}
+        {% set stadium = get_stadium_by_stadium_id(game_schedule['stadium_id']) %}
+        {% set game_host = get_game_host_by_game_host_id(game_schedule['game_host_id']) %}
+
+        <div class="schedule-card">
+            <div class="schedule-header">
+                {{ game_schedule.game_name }}
+            </div>
+            <div class="schedule-body">
+                <div class="schedule-column">
+                    <div class="section">
+                        <h6> Stadium Info</h6>
+                        <p><strong>Name:</strong> {{ stadium.stadium_name }}</p>
+                        <p><strong>Established:</strong> {{ stadium.established }}</p>
+                    </div>
+
+                    <div class="section">
+                        <h6>Teams</h6>
+                        <p><strong>Home Team:</strong> {{ home_team.team_name }}</p>
+                        <p><strong>Away Team:</strong> {{ away_team.team_name }}</p>
+                    </div>
+
+                    <div class="section">
+                        <h6> Game Host</h6>
+                        <p>{{ game_host.first_name }} {{ game_host.last_name }}</p>
+                        <p>Email: {{ game_host.email }}</p>
+                    </div>
+                </div>
+
+                <div class="schedule-column">
+                    <div class="section">
+                        <h6> Schedule</h6>
+                        {% set from_time = get_time_format(game_schedule['from_time'])%}
+                             {% set to_time = get_time_format(game_schedule['to_time'])%}
+                        <p><strong>Date:</strong> {{ game_schedule.from_date }}</p>
+                        <p><strong> InTime: </strong>{{from_time.strftime("%I:%M %p")}}  - <strong> OutTime:</strong> {{to_time.strftime("%I:%M %p")}}</p>
+                        <p><strong>Capacity:</strong> {{ game_schedule.capacity }}</p>
+                    </div>
+
+                    <div class="section">
+                        <h6>Ticket Info</h6>
+                        <p>Orchestra: ${{ game_schedule.orchestra_price }} (Available: {{ game_schedule.orchestra_seats_available }})</p>
+                        <p>Balcony: ${{ game_schedule.balcony_price }} (Available: {{ game_schedule.balcony_seats_available }})</p>
+                        <p>Mezzanine: ${{ game_schedule.mezzanine_price }} (Available: {{ game_schedule.mezzanine_seats_available }})</p>
+                    </div>
+
+<!--                    <div class="text-center">-->
+<!--                        <a href="/book_ticket?schedule_id={{ game_schedule._id }}" class="book-btn">Book Ticket</a>-->
+<!--                    </div>-->
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center text-muted mt-5">
+            <p>No schedules available at the moment.</p>
+        </div>
+    {% endfor %}
+</div>
+
+
+
+
+<style>
+    .schedule-card {
+        width: 70%;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: 0.3s ease;
+    }
+
+    .schedule-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .schedule-header {
+        background-color: #007bff;
+        padding: 20px;
+        color: white;
+        text-align: center;
+        font-size: 1.7rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .schedule-body {
+        display: flex;
+        flex-direction: row;
+        padding: 25px;
+        gap: 30px;
+    }
+
+    .schedule-column {
+        width: 50%;
+    }
+
+    .section {
+        margin-bottom: 20px;
+    }
+
+    .section h6 {
+        font-weight: bold;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+        color: #444;
+    }
+
+    .book-btn {
+        display: inline-block;
+        background-color: #28a745;
+        color: #fff;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        margin-top: 20px;
+        transition: background-color 0.3s ease;
+    }
+
+    .book-btn:hover {
+        background-color: #218838;
+        text-decoration: none;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+</style>
+

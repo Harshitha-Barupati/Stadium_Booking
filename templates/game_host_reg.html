@@ -1,0 +1,149 @@
+{% include 'links.html' %}
+{% include 'main_head.html'%}
+
+
+<div class="login-card">
+    <h2>Game Host Registration Page</h2>
+    <form action="game_host_reg_action" method="POST">
+         <div class="row">
+             <div class="w-45 p-5">
+                 <div class="form-group">
+                    <label for="first_name" class="form-label">First Name</label>
+                    <input type="text" name="first_name" id="first_name" class="form-control" placeholder="Enter First Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" name="email" id="email" class="form-control"  placeholder="Enter Email" required>
+                </div>
+                 <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Enter Password" required>
+                </div>
+                   <div class="form-group">
+                    <label for="zipcode" class="form-label">Zipcode</label>
+                    <input type="number" name="zipcode" id="zipcode" class="form-control" placeholder="Enter Zipcode" required>
+                </div>
+             </div>
+              <div class="w-45 p-5">
+                  <div class="form-group">
+                    <label for="last_name" class="form-label">Last Name</label>
+                    <input type="text" name="last_name" id="last_name" class="form-control" placeholder="Enter Last Name" required>
+                </div>
+                   <div class="form-group">
+                    <label for="phone" class="form-label">Phone</label>
+                    <input type="number" name="phone" id="phone" class="form-control" placeholder="Enter Phone Number" required>
+                </div>
+
+                 <div class="form-group">
+                    <label for="state" class="form-label">State</label>
+                    <input type="text" name="state" id="state" class="form-control" placeholder="Enter State" required>
+                </div>
+                <div class="form-group">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" name="city" id="city" class="form-control" placeholder="Enter City" required>
+                </div>
+             </div>
+         </div>
+        <div class="form-group p-15">
+            <label for="address" class="form-label">Address</label>
+            <textarea name="address" id="address"  class="form-control" placeholder="Enter Address" required></textarea>
+        </div>
+
+        <input type="submit" value="Register" class="btn-login">
+        <div class="mt-10 middle">
+             If you have an account...?
+        <a href="/game_host_login" class="text-danger"> Click To Login!</a>
+        </div>
+
+    </form>
+</div>
+
+
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: url('https://img.freepik.com/free-photo/night-football-stadium-with-green-field_144627-36967.jpg') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        width: 400px;
+        background: rgba(0, 0, 0, 0.75);
+        padding: 20px;
+        border-radius: 15px;
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .login-card h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-weight: 500;
+        font-size: 28px;
+        color: #ffffff;
+        border-bottom: 1px solid #444;
+        padding-bottom: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #555;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #00c6ff;
+        outline: none;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .form-label {
+        position: absolute;
+        top: -12px;
+        left: 10px;
+        font-size: 14px;
+        background: rgba(0, 0, 0, 0.75);
+        padding: 0 5px;
+        color: #ccc;
+    }
+
+    .btn-login {
+        width: 100%;
+        background: #00c6ff;
+        color: #000;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover {
+        background: #009fd4;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>

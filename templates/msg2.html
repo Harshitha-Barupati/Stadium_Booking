@@ -1,0 +1,13 @@
+{% if session['role'] == 'admin' %}
+	{% include 'ahead.html'%}
+{% endif %}
+{% if session['role'] == 'game_host' %}
+	{% include 'host_head.html'%}
+{% endif %}
+{% if session['role'] == 'customer' %}
+	{% include "customer_head.html" %}
+{% endif %}
+
+<div class="container mt-50 p-5" >
+    <div class="logo text-primary h3" style="margin-top:70px">{{msg}}</div>
+</div>

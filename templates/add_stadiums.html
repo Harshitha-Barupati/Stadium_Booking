@@ -1,0 +1,112 @@
+{% if session['role'] == 'admin' %}
+	{% include 'ahead.html'%}
+{% endif %}
+{% if session['role'] == 'game_host' %}
+	{% include 'host_head.html'%}
+{% endif %}
+{% if session['role'] == 'customer' %}
+	{% include "customer_head.html" %}
+{% endif %}
+
+{% include 'links.html' %}
+
+<div class="row mt-100">
+    <div class="w-80">
+
+    </div>
+    <div class="w-10">
+        {% if session['role']=='admin'%}
+        <div class="">
+            <a href="/add_stadium" class=" btn h4 middle text-white">
+                Add Stadium
+            </a>
+        </div>
+        {% endif%}
+    </div>
+</div>
+<div class="row mt-10 card-container">
+    {% for stadium in stadiums %}
+    <div class="stadium-card">
+        <div class="middle h3">{{ stadium['stadium_name'] }}</div>
+        <p><strong>Established:</strong> {{ stadium['established'] }}</p>
+        <p><strong>Capacity:</strong> {{ stadium['capacity'] }}</p>
+        <p><strong>Orchestra Seats:</strong> {{ stadium['orchestra'] }}</p>
+        <p><strong>Balcony Seats:</strong> {{ stadium['balcony'] }}</p>
+        <p><strong>Mezzanine Seats:</strong> {{ stadium['mezzanine'] }}</p>
+        <p><strong>Locations:</strong> {{ stadium['location'] }}</p>
+
+        <div class="card-buttons">
+            {% if session['role']!='customer'%}
+            <a href="/add_schedules?stadium_id={{stadium['_id']}}" class="btn">Add Schedule</a>
+            {% endif%}
+            <a href="/view_schedule?stadium_id={{stadium['_id']}}" class="btn btn-secondary">View Schedule</a>
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+.stadium-card {
+    background: linear-gradient(135deg, #f4f4f4, #e8f0fe);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    width: 300px;
+    transition: transform 0.3s ease;
+}
+
+.stadium-card:hover {
+    transform: translateY(-5px);
+}
+
+.stadium-card h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.stadium-card p {
+    margin: 5px 0;
+    font-size: 15px;
+    color: #333;
+}
+
+.card-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+</style>
+
+

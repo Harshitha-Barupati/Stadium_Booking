@@ -1,0 +1,127 @@
+{% include 'ahead.html' %}
+{% include 'links.html' %}
+
+<div class="row mt-100">
+    <div class="w-10"></div>
+    <div class="w-80">
+        <div class="card p-4 shadow">
+            <h3 class="mb-4 middle" style="font-weight: bold; color: #333;"> View Game Host List</h3>
+
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>State</th>
+                        <th>Zipcode</th>
+                        <th>Address</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for host in game_hosts %}
+                    <tr>
+                        <td>{{ host["first_name"]}} {{ host["last_name"] }}</td>
+                        <td>{{ host["email"]}}</td>
+                        <td>{{ host["phone"] }}</td>
+                        <td>{{ host["city"]}}</td>
+                        <td>{{ host["state"]}}</td>
+                        <td>{{ host["zipcode"]}}</td>
+                        <td>{{ host["address"]}}</td>
+                        <td>{{ host["status"]}}</td>
+
+                        <td>
+                            {% if host.status == "Verified" %}
+                             <a href="/toggle_game_host_status?game_host_id={{ host._id }}&status=Not Verified" class="btn btn-sm btn-danger">Unverify</a>
+                            {% else %}
+                                <a href="/toggle_game_host_status?game_host_id={{ host._id }}&status=Verified" class="btn btn-sm btn-success">Verify</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: 'Segoe UI', sans-serif;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .custom-table th,
+    .custom-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e0e0e0;
+        text-align: left;
+    }
+
+    .custom-table thead th {
+        background-color: #2f4050;
+        color: #fff;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: #f9f9f9;
+        transition: 0.3s;
+    }
+
+    .btn {
+        padding: 6px;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease-in-out;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .status.verified {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+    .status.not-verified {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-weight: bold;
+    }
+
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+</style>

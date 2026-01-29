@@ -1,0 +1,322 @@
+{% if session['role'] == 'admin' %}
+	{% include 'ahead.html'%}
+{% endif %}
+{% if session['role'] == 'game_host' %}
+	{% include 'host_head.html'%}
+{% endif %}
+{% if session['role'] == 'customer' %}
+	{% include "customer_head.html" %}
+{% endif %}
+<div style="margin-top:80px">
+<form action="search_schedules" method="get">
+    <body class="view-bgr"></body>
+    <div class="card1 table-head mt-30 p-20">
+        <div class="row">
+            <div class="col-4">
+                <div class="p-5">
+                  <label class="h5 text-white" for="stadium_id">Stadium Name</label>
+                  <select name="stadium_id" id="stadium_id" class="form-control" onchange="this.form.submit()" style="color:black;">
+                      <option value="">All Stadiums</option>
+                      {% for stadium in stadiums %}
+                        <option value="{{stadium['_id']}}" {% if str(stadium['_id'])==str(stadium_id) %}selected {% endif%} >{{stadium['stadium_name']}}</option>
+                      {% endfor %}
+                  </select>
+               </div>
+            </div>
+
+            <div class="col-2">
+                <div class="p-5">
+                    <label class="text-white h5">Schedule Type</label>
+                    <input type="date" class="form-control" onchange="this.form.submit()" name="date" value="{{date}}">
+<!--                    <select name="schedule_type" class="form-control" id="schedule_type" onchange="this.form.submit()" style="color:black;">-->
+<!--                        <option value="">Choose Option</option>-->
+<!--                        <option value="Future" {% if schedule_type=='Future' %} selected {% endif %}>Future</option>-->
+<!--                        <option value="Past" {% if schedule_type=='Past' %} selected {% endif %}>Past</option>-->
+<!--                    </select>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+    {% for schedule in game_schedules %}
+    {% set from_date = get_from_date_format(schedule['from_date'])%}
+    {% set from_time = get_time_format(schedule['from_time'])%}
+    {% set to_time = get_time_format(schedule['to_time'])%}
+    {% set stadium = get_stadium_by_stadium_id(schedule['stadium_id']) %}
+   {% set home_team = get_home_team_by_home_team_id(schedule['home_team_id']) %}
+        {% set away_team = get_away_team_by_away_team_id(schedule['away_team_id']) %}
+    <div class="card1 mt-20 p-10" style="margin-top:20px">
+        <div class="row">
+            <div class="col-3">
+<!--                Status: <b>{{schedule['status']}}</b>-->
+            </div>
+            <div class="col-6">
+                <div class="h4 text-center">{{from_date.strftime("%Y-%m-%d")}} </div>
+                <div>From Time : {{from_time.strftime("%I:%M %p")}} ,  To Time : {{to_time.strftime("%I:%M %p")}} </div>
+            </div>
+            <div class="col-3 text-right">
+                {% if schedule['status'] == 'Active' %}
+                 {% set game_host = get_game_host_by_game_host_id(schedule['game_host_id']) %}
+                    <div>Game Host: <b>{{game_host['first_name']}} {{game_host['last_name']}}</b></div>
+                    <div><b>{{game_host['email']}}</b></div>
+                    <div><b>{{game_host['phone']}}</b></div>
+                {% endif %}
+                {% if session['role'] != 'audien' %}
+
+                    {% if schedule['status'] == 'Not Published' and session['role'] == 'game_host'%}
+                        {% set pending_request = check_pending_purchase(schedule['_id'], session['game_host_id']) %}
+                        {% if pending_request %}
+                            <div class="text-warning">Purchase Request Pending</div>
+                        {% else %}
+                            <a href="buy_schedule?schedule_id={{schedule['_id']}}&schedule_price={{schedule['schedule_price']}}" class="btn btn-primary">Buy Schedule</a>
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="row mt-30">
+            <div class="col-3 p-10">
+                 <div class="h4">{{schedule['game_name']}}</div>
+            </div>
+            <div class="col-3 p-10">
+                <div class="h4">{{stadium['stadium_name']}}</div>
+                <div class="">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                      <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/>
+                      <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg> {{stadium['stadium_location']}}
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="row">
+                    <div class="col-5 p-5">
+                        <div class="h4">{{home_team['team_name']}}</div>
+                        <div>{{home_team['no_of_players']}} players</div>
+                    </div>
+                    <div class="col-2 h3 text-center p-10">VS</div>
+                    <div class="col-5 text-right">
+                        <div class="h4">{{away_team['team_name']}}</div>
+                        <div>{{away_team['no_of_players']}} players</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="row">
+    <div class="col-4">
+        <fieldset class="moon mt-30 p-10 text-white">
+            {% set remaining_orchestra_seats_available = isOrchestraAvailable(schedule['_id'],schedule['from_date'],schedule['orchestra_seats_available'])%}
+            <legend class="h2 moon-dark text-black">Orchestra Price :</legend>
+            <div>
+                <div style="color:black">Total {{stadium['orchestra']}} Seats  , Remains : {{remaining_orchestra_seats_available}} available</div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="color:black">${{schedule['orchestra_price']}}</div>
+
+            </div>
+            <div class="row">
+                <div class="col-1"></div>
+                <div class="col-6">
+                   {% if session['role'] == 'customer' %}
+                    {% if schedule['from_date'] >= today|string %}
+                        <a href="book_tickets?schedule_id={{schedule['_id']}}&seat_type=orchestra" class="btn btn-primary">Book</a>
+                    {% else %}
+                        <div class="text-danger">Expired</div>
+                    {% endif %}
+                {% endif %}
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="col-4">
+        <fieldset class="moon text-white mt-30 p-10">
+            {% set remaining_balcony_seats_available = isBalconyAvailable(schedule['_id'],schedule['from_date'],schedule['balcony_seats_available'])%}
+            <legend class="h2 moon-dark text-black">Balcony Price :</legend>
+            <div>
+                <div style="color:black">Total {{stadium['balcony']}}Seats  , Remains  : {{remaining_balcony_seats_available}} available</div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="color:black">${{schedule['balcony_price']}}</div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-1"></div>
+                <div class="col-6">
+                    {% if session['role'] == 'customer' %}
+                     {% if schedule['from_date'] >= today|string %}
+                        <div>
+                            <a href="book_tickets?schedule_id={{schedule['_id']}}&seat_type=balcony" class="btn btn-primary">Book</a>
+                        </div>
+                     {% else %}
+                        <div class="text-danger">Expired</div>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="col-4">
+        <fieldset class="moon text-white mt-30 p-10">
+                        {% set remaining_mezzanine_seats_available = isMezzanineAvailable(schedule['_id'],schedule['from_date'],schedule['mezzanine_seats_available'])%}
+
+            <legend class="h2 moon-dark text-black">Mezzanine Price :</legend>
+            <div>
+                <div style="color:black">Total {{stadium['mezzanine']}} Seats , Remains  : {{remaining_mezzanine_seats_available}} available</div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="color:black">${{schedule['mezzanine_price']}}</div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-1"></div>
+                <div class="col-6">
+                    {% if session['role'] == 'customer' %}
+                      {% if schedule['from_date'] >= today|string %}
+                        <div>
+                            <a href="book_tickets?schedule_id={{schedule['_id']}}&seat_type=mezzanine" class="btn btn-primary">Book</a>
+                        </div>
+                    {% else %}
+                        <div class="text-danger">Expired</div>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+    </div>
+        {% if session['role'] == 'game_host'%}
+        {% if str(session['game_host_id'])==str(schedule['game_host_id'])%}
+        {% if schedule['status']=='Published'%}
+        <a class="btn btn-primary mt-10" style="width:25%;" href="edit_schedule?schedule_id={{schedule['_id']}}">Edit Seat Price</a>
+
+        {% endif %}
+        {% endif %}
+        {% endif %}
+
+</div>
+</div>
+    {% endfor %}
+</div>
+
+  </div>
+
+<style>
+body.view-bgr {
+  background: #f7f9fc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Card Styles */
+.card1 {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin: 20px auto;
+  padding: 20px;
+  width: 95%;
+}
+
+.table-head {
+  background-color: #007bff;
+  color: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Form and Filter */
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+/* Typography */
+.h2, .h3, .h4, .h5 {
+  margin: 0 0 10px 0;
+  color: #222;
+}
+
+/* Row Layout */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+
+.col-2, .col-3, .col-4, .col-5, .col-6 {
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.col-2 { width: 16.66%; }
+.col-3 { width: 25%; }
+.col-4 { width: 33.33%; }
+.col-5 { width: 41.66%; }
+.col-6 { width: 50%; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+/* Seat Fieldsets */
+fieldset.moon {
+  background: #f1f3f6;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+.moon-dark {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+/* Utility Spacing */
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.p-5 { padding: 5px; }
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .col-2, .col-3, .col-4, .col-5, .col-6 {
+    width: 100% !important;
+  }
+
+  .text-right, .text-center {
+    text-align: left !important;
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+</style>

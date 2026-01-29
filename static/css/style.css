@@ -1,0 +1,14 @@
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    body{
+        background:url("https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L2ZyZWVpbWFnZXNjb21wYW55XzNkX2lsbHVzdHJhdGlvbl9vZl9zaWRlX2F0aGxldGljc19maWVsZF9pbl9zb19hM2Q1Yzg0MS1kZGI2LTQzYzktOTJhNi02ZTIxNDI2ZWU5MzBfMS5qcGc.jpg");
+        background-repeat:no-repeat;
+        background-size:1600px;
+        margin:auto;
+    }
+</style>
